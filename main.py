@@ -73,8 +73,8 @@ def main():
         M, J = 0.0, 0.0
         for n in range(ItotCount, 0, -1):
             M, J = vraag_overbrenging(n, M, J, laatste=(n == 0))
-            M_total += M
-            J_total += J
+            M_total = M
+            J_total = J
 
         print("\n--- TOTAALRESULTAAT ---")
         if ask("Is een van je overbrengingen niet dimensieloos? [Y/N]:"):
@@ -94,8 +94,8 @@ def main():
             M, J = 0.0, 0.0
             for n in range(ItotCount, 0, -1):
                 M, J = vraag_overbrenging(n, M, J, laatste=(n == 1))
-                M_total += M
-                J_total += J
+                M_total = M
+                J_total = J
             J_total += M_total  # toevoeging bij niet-dimensieloze delen
 
         J_motor = ask_val("Wat is je J_motor in [kgm^2]?: ")
